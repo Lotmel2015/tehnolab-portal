@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модуль «Проектная деятельность» · Технологическая лаборатория · для Сириуса</title>
+<style>
+:root{--bg:#FFFFFF;--ink:#0B1F3A;--muted:#54708F;--accent:#00A3E0;--accent-soft:#E3F4FC;--vr:#0B3B6E;--vr-soft:#E8F1FB;--def:#E07B00;--def-soft:#FFF3E3;--pr:#0E8A6D;--pr-soft:#E2F5F0;--line:#C9DEEE;--ai:#00A3E0;--ai-soft:#E3F4FC;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+/* обложка */
+.hero{background:linear-gradient(135deg,#07102B 0%,#0B2A55 45%,#0E3F74 75%,#0B6EA8 100%);color:#fff;border-radius:0 0 28px 28px;padding:44px max(20px, calc(50vw - 520px)) 36px;margin:0 auto 8px;max-width:100%}
+.hero .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8FD4F2;font-weight:700;margin-bottom:14px}
+.hero h1{font-size:2.4rem;line-height:1.15;margin:0 0 10px;font-weight:800}
+.hero .ac{color:#4CC3F0}
+.hero p{color:#D7E9F7;max-width:760px;margin:0 0 18px;font-size:1.05rem}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px}
+.hero .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:.8rem;font-weight:600}
+/* цифры */
+.kpis{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+.kpi{flex:1;min-width:130px;border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:center;background:#fbfcfe}
+.kpi b{display:block;font-size:1.9rem;color:var(--accent);line-height:1.1}
+.kpi span{font-size:.82rem;color:var(--muted)}
+/* секции */
+h2{font-size:1.5rem;margin:42px 0 6px;color:var(--ink)}
+h2 .n{color:var(--accent);margin-right:8px}
+.lead{color:var(--muted);margin:6px 0 18px;max-width:820px}
+.lede{color:var(--muted);margin:0 0 20px}
+/* mod-карты */
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
+.mod-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fbfcfe}
+.mod-badge{display:inline-block;font-size:.72rem;font-weight:800;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.mod-card h3{margin:4px 0;font-size:1.1rem}
+.m-range{font-size:.82rem;color:var(--accent);font-weight:700;margin:2px 0 8px}
+.m-desc{font-size:.9rem;color:var(--muted);margin:0}
+/* фильтры */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;position:sticky;top:0;background:#fff;padding:8px 0;z-index:10;border-bottom:1px solid var(--line)}
+.fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 15px;font-size:.84rem;cursor:pointer;font-weight:600;color:var(--muted);transition:.15s}
+.fbtn:hover{border-color:var(--accent);color:var(--accent)}
+.fbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* занятие */
+.lesson{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff;overflow:hidden;cursor:pointer;transition:box-shadow .15s}
+.lesson:hover{box-shadow:0 4px 14px rgba(31,111,224,.12)}
+.lesson.open{border-color:var(--accent)}
+.l-head{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.l-num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem}
+.l-title{font-weight:700;flex:1;min-width:200px}
+.l-body{display:none;padding:0 16px 14px;color:var(--muted);font-size:.92rem}
+.lesson.open .l-body{display:block}
+.l-why{margin:4px 0 10px}
+.l-open{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem;border-radius:10px;padding:7px 14px;text-decoration:none}
+.l-open:hover{background:var(--accent);color:#fff}
+.typetag{display:inline-block;font-size:.7rem;font-weight:800;border-radius:7px;padding:3px 10px;white-space:nowrap}
+.t-test{background:#F1F3F5;color:#495057}.t-theory{background:var(--accent-soft);color:var(--accent)}.t-practice{background:var(--pr-soft);color:var(--pr)}.t-ai{background:var(--ai-soft);color:var(--ai)}.t-guard{background:#FDE9D9;color:var(--def)}.t-final{background:var(--vr-soft);color:var(--vr)}
+/* карточки-возможности */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.feature{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fbfcfe}
+.feature h4{margin:0 0 6px;color:var(--accent)}
+.feature p{margin:0;font-size:.9rem;color:var(--muted)}
+/* ссылка на файлы */
+.files{display:grid;gap:10px;margin:18px 0}
+.file-row{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.file-row .t{font-size:.92rem;font-weight:600}
+.file-row .d{font-size:.82rem;color:var(--muted)}
+.file-row a{color:var(--accent);font-weight:700;font-size:.88rem;text-decoration:none;white-space:nowrap}
+.file-row a:hover{text-decoration:underline}
+/* итог */
+.closing{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 22px;margin:30px 0;font-size:1rem}
+.closing b{color:var(--accent)}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+@media(max-width:640px){.hero h1{font-size:1.7rem}.wrap{padding:0 12px 40px}.hero{padding:32px 16px 28px;border-radius:0 0 20px 20px}}
+</style>
+<!-- links: GitHub Pages -->
+</head>
+<body>
+<div class="hero">
+  <div class="kicker">Технологическая лаборатория · Образовательный модуль</div>
+  <h1>Модуль «Проектная деятельность»<br><span class="ac">от идеи до защиты с технологиями ИИ</span></h1>
+  <p>Полный годовой курс (36 занятий), который ведёт школьника 8–11 класса от выбора темы до защищённого проекта: проблема, цель, план, прототип, текст по ГОСТ, презентация и школьная конференция. Сквозное применение ИИ на всех этапах.</p>
+  <div class="chips">
+    <span class="chip">36 занятий</span><span class="chip">4 модуля</span><span class="chip">5 защит</span><span class="chip">3 ИИ-блока</span><span class="chip">Паспорт проекта</span><span class="chip">Портфолио</span>
+  </div>
+</div>
+<main class="wrap">
+  <div class="kpis">
+    <div class="kpi"><b>36</b><span>занятий в год</span></div>
+    <div class="kpi"><b>4</b><span>модуля</span></div>
+    <div class="kpi"><b>5</b><span>публичных защит</span></div>
+    <div class="kpi"><b>3</b><span>ИИ-блока</span></div>
+    <div class="kpi"><b>38</b><span>шаблонов-приложений</span></div>
+  </div>
+
+  <h2><span class="n">01</span>О чём модуль</h2>
+  <p class="lede">Модуль «Проектная деятельность» — это сквозная линия Технологической лаборатории: любой инженерный курс (робототехника, электроника, БАС, 3D, VR) завершается проектом, а «Проектный навигатор» учит этот проект <b>создавать и защищать</b>. Курс построен по принципу <b>«занятие → строчка паспорта проекта»</b>: каждый шаг ученик фиксирует в интерактивном паспорте, и к финалу документ готов сам собой.</p>
+  <div class="feature-grid">
+    <div class="feature"><h4>От интереса к проблеме</h4><p>Карта интересов → «Пять почему» → проектная задача → цель по SMART.</p></div>
+    <div class="feature"><h4>От плана к команде</h4><p>Ресурсы, диаграмма Ганта, план-график, риски, роли, источники.</p></div>
+    <div class="feature"><h4>От прототипа к тексту</h4><p>MVP, тестирование, доработка; введение, основная часть, ГОСТ, презентация.</p></div>
+    <div class="feature"><h4>От защиты к портфолио</h4><p>НТО Junior, школьная конференция, портфолио, рефлексия года.</p></div>
+  </div>
+
+  <h2><span class="n">02</span>Структура: 4 модуля</h2>
+  <div class="mod-grid"><div class="mod-card"><span class="mod-badge">Модуль 1</span><h3>Идея</h3><p class="m-range">занятия 1–8</p><p class="m-desc">От интереса к защищённой идее: тема, проблема («Пять почему»), проектная задача, цель по SMART, задачи, ИИ-промпт.</p></div>
+<div class="mod-card"><span class="mod-badge">Модуль 2</span><h3>План</h3><p class="m-range">занятия 9–15</p><p class="m-desc">От плана к защите плана: ресурсы, диаграмма Ганта, план-график, риски, команда, источники.</p></div>
+<div class="mod-card"><span class="mod-badge">Модуль 3</span><h3>Продукт и текст</h3><p class="m-range">занятия 16–30</p><p class="m-desc">Прототип, тестирование, доработка; введение, основная часть, ГОСТ, презентация, защита, аттестация.</p></div>
+<div class="mod-card"><span class="mod-badge">Модуль 4</span><h3>Защита и итоги</h3><p class="m-range">занятия 31–36</p><p class="m-desc">НТО Junior, портфолио, школьная конференция, рефлексия года.</p></div></div>
+
+  <h2><span class="n">03</span>Карта 36 занятий</h2>
+  <p class="lede">Нажми на занятие, чтобы раскрыть описание и открыть файл. Фильтруй по типу.</p>
+  <div class="filters" id="filters">
+    <button class="fbtn on" data-f="all">Все</button>
+    <button class="fbtn" data-f="Модуль 1">Модуль 1 · Идея</button>
+    <button class="fbtn" data-f="Модуль 2">Модуль 2 · План</button>
+    <button class="fbtn" data-f="Модуль 3">Модуль 3 · Продукт</button>
+    <button class="fbtn" data-f="Модуль 4">Модуль 4 · Защита</button>
+    <button class="fbtn" data-f="Защита">Только защиты</button>
+    <button class="fbtn" data-f="ИИ">Только ИИ</button>
+  </div>
+  <div id="lessons"><div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">1</span><span class="l-title">Входное тестирование</span><span class="typetag t-test">Диагностика</span></div>
+    <div class="l-body">
+      <p class="l-why">Узнаём свой уровень, группу и понимаем, с чего начать</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%201/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-1-%D0%B2%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5-%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">2</span><span class="l-title">Что такое проект. Карта интересов</span><span class="typetag t-theory">Теория + практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Разбираемся, что делает дело проектом, а не рефератом; выбираем область интересов</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%202/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-2-%D0%BF%D1%80%D0%B8%D0%B7%D0%BD%D0%B0%D0%BA%D0%B8-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">3</span><span class="l-title">Проблема. «Пять почему»</span><span class="typetag t-theory">Теория + практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Учимся находить настоящую проблему; шаблон «Пять почему»</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%203/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-3-%D0%9F%D1%8F%D1%82%D1%8C-%D0%BF%D0%BE%D1%87%D0%B5%D0%BC%D1%83.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">4</span><span class="l-title">Проектная задача</span><span class="typetag t-theory">Теория + практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Понятно описываем проблему и тех, для кого она важна (портрет пользователя)</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%204/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-4-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">5</span><span class="l-title">Цель по SMART</span><span class="typetag t-theory">Теория + практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Ставим цель, которую можно проверить; шаблон SMART</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%205/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-5-%D1%86%D0%B5%D0%BB%D1%8C-SMART.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">6</span><span class="l-title">ИИ: первый промпт</span><span class="typetag t-ai">ИИ</span></div>
+    <div class="l-body">
+      <p class="l-why">Учимся давать ИИ понятные задания; промпт-шаблон</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%206/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-6-%D0%98%D0%98-%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">7</span><span class="l-title">Цель и задачи</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Превращаем цель в задачи (3–5) и проверяем их</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%207/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-7-%D1%86%D0%B5%D0%BB%D1%8C-%D0%B8-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 1" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">8</span><span class="l-title">Защита проектной идеи</span><span class="typetag t-guard">Защита</span></div>
+    <div class="l-body">
+      <p class="l-why">Тренируемся за 1 минуту объяснить свою идею; чек-лист обратной связи</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%208/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-8-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%BE%D0%B9-%D0%B8%D0%B4%D0%B5%D0%B8.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 2" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">9</span><span class="l-title">Ресурсы проекта</span><span class="typetag t-theory">Теория + практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Считаем, что нужно проекту: материалы, время, люди, бюджет</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%209/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-9-%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D1%8B-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 2" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">10</span><span class="l-title">Диаграмма Ганта</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Рисуем план на время; шаблон Ганта</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2010/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-10-%D0%B4%D0%B8%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%93%D0%B0%D0%BD%D1%82%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 2" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">11</span><span class="l-title">План-график</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Собираем всё в план-график с этапами, сроками и ответственными</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2011/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-11-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BB%D0%B0%D0%BD-%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 2" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">12</span><span class="l-title">Риски проекта</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Заранее думаем, что может пойти не так; матрица рисков</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2012/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-12-%D1%80%D0%B8%D1%81%D0%BA%D0%B8-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 2" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">13</span><span class="l-title">Команда и роли</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Распределяем роли в команде; матрица ответственности</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2013/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-13-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0-%D0%B8-%D1%80%D0%BE%D0%BB%D0%B8.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 2" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">14</span><span class="l-title">Источники информации</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Ищем 3–5 надёжных источников; таблица источников</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2014/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-14-%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B8.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 2" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">15</span><span class="l-title">Защита плана</span><span class="typetag t-guard">Защита</span></div>
+    <div class="l-body">
+      <p class="l-why">Защищаем план перед группой; чек-лист защиты плана</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2015/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-15-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D0%BF%D0%BB%D0%B0%D0%BD%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">16</span><span class="l-title">Что такое прототип</span><span class="typetag t-theory">Теория + практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Выбираем форму продукта, понимаем MVP</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2016/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-16-%D1%87%D1%82%D0%BE-%D1%82%D0%B0%D0%BA%D0%BE%D0%B5-%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">17</span><span class="l-title">Первая версия прототипа</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Собираем первую рабочую версию своими руками; дневник прототипа</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2017/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-17-%D0%BF%D0%B5%D1%80%D0%B2%D0%B0%D1%8F-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">18</span><span class="l-title">ИИ: иллюстрация</span><span class="typetag t-ai">ИИ</span></div>
+    <div class="l-body">
+      <p class="l-why">Создаём ИИ-иллюстрацию для постера/презентации</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2018/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-18-%D0%98%D0%98-%D0%B8%D0%BB%D0%BB%D1%8E%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">19</span><span class="l-title">Сбор материалов. Тезисный план</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Группируем материалы, составляем план работы над текстом</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2019/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-19-%D1%81%D0%B1%D0%BE%D1%80-%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%BE%D0%B2-%D1%82%D0%B5%D0%B7%D0%B8%D1%81%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BB%D0%B0%D0%BD.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">20</span><span class="l-title">Введение</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Пишем введение: актуальность, цель, задачи; шаблон введения</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2020/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-20-%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">21</span><span class="l-title">Тестирование прототипа</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Тестируем прототип на людях, собираем замечания; чек-лист</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2021/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-21-%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D1%82%D0%B8%D0%BF%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">22</span><span class="l-title">Доработка</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Исправляем прототип по обратной связи; приоритизация замечаний</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2022/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-22-%D0%B4%D0%BE%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0-%D0%BF%D0%BE-%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B9-%D1%81%D0%B2%D1%8F%D0%B7%D0%B8.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">23</span><span class="l-title">Промежуточная презентация</span><span class="typetag t-guard">Защита</span></div>
+    <div class="l-body">
+      <p class="l-why">Показываем первые результаты за 3 минуты; рецензия руководителя</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2023/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-23-%D0%BF%D1%80%D0%BE%D0%BC%D0%B5%D0%B6%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F-%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">24</span><span class="l-title">Основная часть</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Пишем основную часть работы; структура основной части</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2024/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-24-%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9-%D1%87%D0%B0%D1%81%D1%82%D0%B8.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">25</span><span class="l-title">Оформление по ГОСТ</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Оформляем текст по ГОСТ; титульный лист</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2025/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-25-%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%93%D0%9E%D0%A1%D0%A2.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">26</span><span class="l-title">Презентация 5–7 слайдов</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Собираем презентацию с минимумом текста; чек-лист презентации</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2026/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-26-%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">27</span><span class="l-title">Подготовка защиты</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Готовим сценарий защиты на 5 минут</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2027/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-27-%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">28</span><span class="l-title">Репетиция защиты</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Репетируем выступление, боремся со страхом сцены</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2028/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-28-%D1%80%D0%B5%D0%BF%D0%B5%D1%82%D0%B8%D1%86%D0%B8%D1%8F-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">29</span><span class="l-title">Пробная защита</span><span class="typetag t-guard">Защита</span></div>
+    <div class="l-body">
+      <p class="l-why">Выступаем перед группой до настоящей защиты</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2029/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-29-%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%B0%D1%8F-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 3" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">30</span><span class="l-title">Промежуточная аттестация</span><span class="typetag t-test">Аттестация</span></div>
+    <div class="l-body">
+      <p class="l-why">Сверяем итоги за полугодие; оценочный лист</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2030/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-30-%D0%BF%D1%80%D0%BE%D0%BC%D0%B5%D0%B6%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F-%D0%B0%D1%82%D1%82%D0%B5%D1%81%D1%82%D0%B0%D1%86%D0%B8%D1%8F.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 4" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">31</span><span class="l-title">Подготовка к НТО Junior</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Решаем задания НТО Junior; тренировка</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2031/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-31-%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BA-%D0%BA%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81%D1%83-%D0%9D%D0%A2%D0%9E-Junior.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 4" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">32</span><span class="l-title">Портфолио для конкурса</span><span class="typetag t-practice">Практика</span></div>
+    <div class="l-body">
+      <p class="l-why">Собираем портфолио: паспорт, текст, презентация, отзывы</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2032/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-32-%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE-%D0%B4%D0%BB%D1%8F-%D0%BA%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81%D0%B0.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 4" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">33</span><span class="l-title">Школьная конференция</span><span class="typetag t-guard">Защита</span></div>
+    <div class="l-body">
+      <p class="l-why">Защищаем проект перед комиссией; оценочный лист конференции</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2033/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-33-%D1%88%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D1%8F.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 4" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">34</span><span class="l-title">Рефлексия «Плюс/Минус»</span><span class="typetag t-test">Рефлексия</span></div>
+    <div class="l-body">
+      <p class="l-why">Подводим итоги года; таблица Плюс/Минус</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2034/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-34-%D0%A0%D0%B5%D1%84%D0%BB%D0%B5%D0%BA%D1%81%D0%B8%D1%8F-%D0%9F%D0%BB%D1%8E%D1%81-%D0%9C%D0%B8%D0%BD%D1%83%D1%81.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 4" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">35</span><span class="l-title">ИИ-рефлексия</span><span class="typetag t-ai">ИИ</span></div>
+    <div class="l-body">
+      <p class="l-why">Анализируем, как помог ИИ, разбираем плагиат; дневник ИИ-рефлексии</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2035/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-35-%D0%98%D0%98-%D1%80%D0%B5%D1%84%D0%BB%D0%B5%D0%BA%D1%81%D0%B8%D1%8F.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div>
+<div class="lesson" data-mod="Модуль 4" onclick="this.classList.toggle('open')">
+    <div class="l-head"><span class="l-num">36</span><span class="l-title">Итоговое занятие</span><span class="typetag t-final">Итог</span></div>
+    <div class="l-body">
+      <p class="l-why">Получаем сертификаты, ставим цели на следующий уровень</p>
+      <a class="l-open" href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%2036/%D0%97%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5-36-%D0%98%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5.html" target="_blank" rel="noopener">Открыть занятие →</a>
+    </div>
+  </div></div>
+
+  <h2><span class="n">04</span>Ключевые артефакты курса</h2>
+  <div class="feature-grid">
+    <div class="feature"><h4>Паспорт проекта</h4><p>Интерактивный шаблон: 28 полей (тема, проблема, цель, задачи, продукт, план, риски, результаты). Сохраняется в браузере, экспорт в PDF/JSON.</p></div>
+    <div class="feature"><h4>Накопительное портфолио</h4><p>Копит достижения ученика за год: занятия, проекты, конкурсы, сертификаты.</p></div>
+    <div class="feature"><h4>Мини-курс «Проектная деятельность с ИИ»</h4><p>12 шагов-промптов: интервьюер → редактор → жюри. ИИ помогает уточнить тему, отшлифовать текст, подготовиться к защите — ученик остаётся автором.</p></div>
+    <div class="feature"><h4>Шаблоны и приложения</h4><p>38 рабочих листов-приложений: «Пять почему», SMART, Ганта, матрица рисков, чек-листы защиты, сценарии выступления.</p></div>
+  </div>
+
+  <h2><span class="n">05</span>Как ИИ интегрирован в курс</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:14px 0;">
+    <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;font-weight:700;">Занятие 6</td><td style="padding:8px 6px;">Первый промпт: ИИ помогает уточнить и расширить идею</td></tr>
+    <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;font-weight:700;">Занятие 18</td><td style="padding:8px 6px;">ИИ-иллюстрация для постера и презентации</td></tr>
+    <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;font-weight:700;">Мини-курс</td><td style="padding:8px 6px;">Интервьюер → редактор → жюри: паспорт проекта через ИИ-промпты</td></tr>
+    <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;font-weight:700;">Занятие 35</td><td style="padding:8px 6px;">ИИ-рефлексия и разбор плагиата: этика использования</td></tr>
+  </table>
+  <div class="closing"><b>Принцип курса:</b> ИИ — инструмент, а не автор. Ученик сохраняет авторство идеи и текста; ИИ ускоряет формулировки, визуализацию и подготовку к защите. Это важный этический стандарт, который мы транслируем школьникам.</div>
+
+  <h2><span class="n">06</span>Файлы курса (открыть)</h2>
+  <div class="files">
+    <div class="file-row"><div><div class="t">Главная страница курса «Проектный навигатор»</div><div class="d">список занятий, вход ученика/педагога, прогресс</div></div><a href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/index.html" target="_blank" rel="noopener">Открыть →</a></div>
+    <div class="file-row"><div><div class="t">Паспорт проекта (универсальный)</div><div class="d">интерактивный шаблон, PDF/JSON</div></div><a href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%9F%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%20%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9.html" target="_blank" rel="noopener">Открыть →</a></div>
+    <div class="file-row"><div><div class="t">Накопительное портфолио</div><div class="d">достижения ученика за год</div></div><a href="https://lotmel2015.github.io/tehnolab-portal/%D0%9A%D1%83%D1%80%D1%81-%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80/%D0%9D%D0%B0%D0%BA%D0%BE%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE.html" target="_blank" rel="noopener">Открыть →</a></div>
+    <div class="file-row"><div><div class="t">Мини-курс «Проектная деятельность с ИИ»</div><div class="d">12 шагов-промптов</div></div><a href="https://lotmel2015.github.io/tehnolab-portal/%D0%9C%D0%B8%D0%BD%D0%B8%20%D0%BA%D1%83%D1%80%D1%81%20%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%20%D0%98%D0%98/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B5%D0%B9%20%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%20%D0%98%D0%98.html" target="_blank" rel="noopener">Открыть →</a></div>
+  </div>
+
+  <h2><span class="n">07</span>Что получает школьник в конце</h2>
+  <ul style="font-size:.95rem;line-height:1.8;">
+    <li><b>Готовый проект</b>: изделие/прототип + пояснительная записка по ГОСТ + презентация.</li>
+    <li><b>Опыт публичных защит</b>: минимум 5 выходов (идея, план, промежуточная, пробная, конференция).</li>
+    <li><b>Паспорт проекта</b> — универсальный документ для конкурсов (ВсОШ, НТО, «Большие вызовы»).</li>
+    <li><b>Портфолио</b> с накопленными достижениями и сертификатами.</li>
+    <li><b>Навыки XXI века</b>: работа с ИИ, тайм-менеджмент, командная работа, презентация и рефлексия.</li>
+  </ul>
+
+  <footer>
+    <p>Модуль «Проектная деятельность» · Технологическая лаборатория · сформировано 30.11.2026 · для презентации компании «Сириус».</p>
+    <p>Документ собран из материалов курса «Проектный навигатор» и мини-курса «Проектная деятельность с ИИ». Интерактивная карта работает локально; ссылки ведут на файлы курса.</p>
+  </footer>
+</main>
+<script>
+// помечаем типы занятий для фильтров
+document.querySelectorAll('.lesson').forEach(function (l) {
+  var tt = l.querySelector('.typetag');
+  if (tt) l.setAttribute('data-type', tt.textContent.trim());
+});
+// фильтры карты занятий
+document.querySelectorAll('.fbtn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.fbtn').forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    var f = btn.getAttribute('data-f');
+    document.querySelectorAll('.lesson').forEach(function (l) {
+      var show;
+      if (f === 'all') show = true;
+      else if (f.indexOf('Модуль') === 0) show = l.getAttribute('data-mod') === f;
+      else show = l.getAttribute('data-type') === f;
+      l.style.display = show ? '' : 'none';
+    });
+  });
+});
+// клик по ссылке внутри карточки не должен сворачивать карточку
+document.querySelectorAll('.lesson a').forEach(function (a) {
+  a.addEventListener('click', function (e) { e.stopPropagation(); });
+});
+</script>
+</body>
+</html>
