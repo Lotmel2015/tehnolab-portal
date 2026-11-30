@@ -98,15 +98,24 @@ body { overflow-x: hidden; }
 .ig-steps { grid-template-columns: 1fr !important; }
 .ig-step { flex: 1 1 100% !important; }
 }
+
+/* ===== Режим встраивания в паспорт (iframe) ===== */
+body.tl-embed nav,
+body.tl-embed header.hero,
+body.tl-embed footer { display: none !important; }
+body.tl-embed { padding-top: 0 !important; }
+body.tl-embed .wrap { padding-top: .8rem !important; }
+@media print { body.tl-embed nav, body.tl-embed header.hero { display: none !important; } }
 </style>
 </head>
 <body>
-<nav><div class="inner"><a href="index.html">← к списку занятий</a><a href="Материалы проекта.html">📁 Материалы проекта</a></div></nav>
-<header class="hero"><h1>Паспорт проекта</h1><p class="sub">Единая карточка твоего проекта, собранная автоматически из пройденных занятий. Распечатай или сохрани в PDF.</p><p id="whoLine" style="opacity:.85;font-size:.85rem;margin:.6rem 0 0">Определяю профиль…</p></header>
+<script>try{if(/[?&]embed=1/.test(location.search))document.body.classList.add('tl-embed');}catch(e){}</script>
+<nav><div class="inner"><a href="index.html">← к списку занятий</a><a href="Паспорт проекта универсальный.html#passport">📘 Паспорт проекта</a></div></nav>
+<header class="hero"><h1>Паспорт проекта</h1><p class="sub">Сводка проекта, собранная автоматически из пройденных занятий. Чтобы что-то изменить — открой паспорт проекта и вкладку «Материалы из занятий». Можно распечатать или сохранить в PDF.</p><p id="whoLine" style="opacity:.85;font-size:.85rem;margin:.6rem 0 0">Определяю профиль…</p></header>
 <div class="toolbar print-hide">
   <button class="btn" onclick="window.print()">🖨 Печать / PDF</button>
   <button class="btn2" onclick="refresh()">🔄 Обновить из занятий</button>
-  <button class="btn2" onclick="clearAll()">🗑 Очистить паспорт</button>
+  <a class="btn2" href="Паспорт проекта универсальный.html#materials" style="text-decoration:none;display:inline-block">✍️ Заполнить в паспорте</a>
 </div>
 <div class="note print-hide" id="status">Паспорт собирается автоматически: поля подтягиваются из рабочих листов занятий 5, 7, 11, 16, 17, 20, 21, 24. Заполни эти листы — и всё появится здесь.</div>
 <div class="warn" id="needAuth" style="display:none"><b>Нужен вход.</b> Войди в профиль на странице «Список занятий» Проектного навигатора, чтобы собрать свой паспорт. Без входа данные не привяжутся.</div>
@@ -230,11 +239,7 @@ body { overflow-x: hidden; }
 
   function refresh(){ location.reload(); }
   window.refresh=refresh;
-  function clearAll(){
-    if(!confirm("Очистить паспорт на этом устройстве?")) return;
-    ["pdn-z5-smart-v1","pdn-z7-goal-v1","pdn-z11-plangrafik-v1","pdn-z16-form-v1","pdn-z17-proto-v1","pdn-z20-intro-v1","pdn-z21-test-v1","pdn-z24-main-v1"].forEach(function(k){ try{ localStorage.removeItem(keyFor(k)); }catch(e){} });
-    location.reload();
-  }
+  function clearAll(){/* отключено: очистка данных листов доступна только в паспорте проекта */}
   window.clearAll=clearAll;
   // вспомогательная (защита от NaN)
   function veq(){ return ""; }

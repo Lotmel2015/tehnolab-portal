@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Паспорт проекта · универсальный шаблон</title>
+<title>Паспорт проекта · универсальный шаблон и материалы из занятий</title>
 <style>
 :root{--bg:#fff;--ink:#1B2A4A;--muted:#5A6B85;--accent:#1F6FE0;--accent-soft:#EAF2FD;--vr:#4D008C;--vr-soft:#F0EBF5;--pr:#167A4D;--pr-soft:#E7F4EE;--def:#B45309;--def-soft:#FDF1E1;--line:#D9E2EF;}
 *{box-sizing:border-box}
@@ -56,10 +56,28 @@ header.hero h1{font-size:1.5rem;line-height:1.25;margin:0 0 .3rem}header.hero .s
 .modal-body th{color:var(--muted);font-weight:600}
 @media(max-width:640px){.modal-body{padding:1rem}.modal-head{padding:.8rem 1rem}}
 @media print{body{background:#fff}.toolbar,.print-hide,nav,header.hero,.save-note,.modal-overlay{display:none!important}.pcard{box-shadow:none;break-inside:avoid;border:1px solid #ccc;margin:.5rem 0}.field input,.field textarea,.field select{border:1px solid #ccc;background:#fff}}
+
+/* ===== Хаб паспорта: вкладки ===== */
+.hub-tabs{display:flex;gap:.4rem;flex-wrap:wrap;padding:.6rem 1.25rem 0;max-width:960px;margin:0 auto}
+.hub-tab{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-size:.9rem;font-weight:600;border-radius:10px 10px 0 0;padding:.5rem 1rem;cursor:pointer;border-bottom:none;transition:.15s}
+.hub-tab:hover{color:var(--accent);border-color:var(--accent)}
+.hub-tab.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.hub-view[hidden]{display:none !important}
+.hub-frame{width:100%;border:0;display:block;height:calc(100vh - 170px);min-height:640px;background:#fff}
+@media (max-width:640px){.hub-tabs{padding:.5rem .8rem 0}.hub-tab{font-size:.82rem;padding:.45rem .7rem}.hub-frame{height:calc(100vh - 150px);min-height:520px}}
+@media print{.hub-tabs{display:none !important}.hub-view[hidden]{display:block !important}}
 </style>
 </head>
 <body>
-<nav><div class="inner"><a href="index.html">← к списку занятий</a><a href="Паспорт проекта.html">📄 Паспорт (авто)</a><a href="Материалы проекта.html">📁 Материалы проекта</a><a href="../%D0%9C%D0%B8%D0%BD%D0%B8%20%D0%BA%D1%83%D1%80%D1%81%20%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%20%D0%98%D0%98/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B5%D0%B9%20%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%20%D0%98%D0%98.html">🤖 Мини-курс «ИИ»</a></div></nav>
+<nav><div class="inner"><a href="index.html">← к списку занятий</a><a href="../%D0%9C%D0%B8%D0%BD%D0%B8%20%D0%BA%D1%83%D1%80%D1%81%20%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%20%D0%98%D0%98/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B5%D0%B9%20%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%8F%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%20%D0%98%D0%98.html">🤖 Мини-курс «ИИ»</a></div></nav>
+
+<div class="hub-tabs" id="hubTabs">
+  <button class="hub-tab on" type="button" data-view="passport">📘 Паспорт</button>
+  <button class="hub-tab" type="button" data-view="materials">🗂 Материалы из занятий</button>
+  <button class="hub-tab" type="button" data-view="summary">📄 Сводка из занятий</button>
+</div>
+
+<div class="hub-view" id="view-passport">
 <header class="hero"><h1>Паспорт проекта · универсальный шаблон</h1><p class="sub">Интерактивный паспорт для перечневых конкурсов, конференций и защит. Заполняй — всё сохраняется в браузере, затем распечатай в PDF или выгрузи в JSON.</p><p id="whoLine" style="opacity:.85;font-size:.85rem;margin:.6rem 0 0">Определяю профиль…</p></header>
 <div class="toolbar print-hide">
   <button class="btn" onclick="openGuide()">❓ Как заполнять?</button>
@@ -250,6 +268,16 @@ header.hero h1{font-size:1.5rem;line-height:1.25;margin:0 0 .3rem}header.hero .s
 <footer style="color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem">
   <p>Паспорт проекта · универсальный шаблон · Технологическая лаборатория. Все данные хранятся локально в браузере ученика.</p>
 </footer>
+</div><!-- /view-passport -->
+
+<div class="hub-view" id="view-materials" hidden>
+  <iframe class="hub-frame" id="frameMaterials" src="Материалы проекта.html?embed=1" title="Материалы проекта из занятий" loading="lazy"></iframe>
+</div>
+
+<div class="hub-view" id="view-summary" hidden>
+  <iframe class="hub-frame" id="frameSummary" src="Паспорт проекта.html?embed=1" title="Сводка проекта из занятий" loading="lazy"></iframe>
+</div>
+
 
 <script>
 (function(){
@@ -385,6 +413,32 @@ header.hero h1{font-size:1.5rem;line-height:1.25;margin:0 0 .3rem}header.hero .s
   restore();
   autofillOnce();
   updateProgress();
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var tabs = document.querySelectorAll('.hub-tab');
+  var views = {
+    passport: document.getElementById('view-passport'),
+    materials: document.getElementById('view-materials'),
+    summary: document.getElementById('view-summary')
+  };
+  function show(name) {
+    if (!views[name]) name = 'passport';
+    Object.keys(views).forEach(function (k) {
+      if (views[k]) views[k].hidden = (k !== name);
+    });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-view') === name); });
+    try { if (history.replaceState) history.replaceState(null, '', '#' + name); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-view')); });
+  });
+  var initial = (location.hash || '').replace('#', '');
+  if (initial === 'materials' || initial === 'summary' || initial === 'passport') show(initial);
 })();
 </script>
 </body>
