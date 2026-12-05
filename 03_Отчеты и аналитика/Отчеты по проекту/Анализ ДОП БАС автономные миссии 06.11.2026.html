@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализ ДОП БАС «Разработка системы управления автономными миссиями БПЛА» · Технологическая лаборатория</title>
+<style> :root { --bg:#fff; --ink:#1B2A4A; --muted:#5A6B85; --accent:#1F6FE0; --accent-soft:#EAF2FD; --ol:#B45309; --ol-soft:#FDF1E1; --pr:#167A4D; --pr-soft:#E7F4EE; --bad:#C62828; --bad-soft:#FDEBEA; --line:#D9E2EF; } * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; } .wrap { max-width:1060px; margin:0 auto; padding:2rem 1.25rem 3rem; } header .kicker { color:var(--accent); font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; } header h1 { font-size:1.9rem; line-height:1.2; margin:.2rem 0 .3rem; } header .sub { font-size:1.02rem; color:var(--muted); margin:0 0 .6rem; } .tldr { background:var(--accent-soft); border-left:4px solid var(--accent); padding:.95rem 1.15rem; border-radius:0 8px 8px 0; margin:1.5rem 0; } .tldr b { color:var(--accent); } .note { background:var(--ol-soft); border-left:4px solid var(--ol); border-radius:0 8px 8px 0; padding:.75rem .95rem; font-size:.92rem; margin:.9rem 0; } .note b { color:var(--ol); } .tip { background:var(--pr-soft); border-left:4px solid var(--pr); border-radius:0 8px 8px 0; padding:.75rem .95rem; font-size:.92rem; margin:.9rem 0; } .tip b { color:var(--pr); } .warn { background:var(--bad-soft); border-left:4px solid var(--bad); border-radius:0 8px 8px 0; padding:.75rem .95rem; font-size:.92rem; margin:.9rem 0; } .warn b { color:var(--bad); } .remember { background:#EAF2FD; border-left:4px solid #1F6FE0; border-radius:0 8px 8px 0; padding:.75rem .95rem; margin:1rem 0; } .remember b { color:var(--accent); } h2 { font-size:1.35rem; border-bottom:1px solid var(--line); padding-bottom:.4rem; margin:2.4rem 0 .9rem; } h2 .n { color:var(--accent); margin-right:.45rem; } h3 { font-size:1.08rem; margin:1.4rem 0 .5rem; color:var(--ink); } table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.88rem; background:#fff; } th, td { border:1px solid var(--line); padding:.45rem .6rem; text-align:left; vertical-align:top; } th { background:var(--accent-soft); color:var(--ink); } .ok { color:var(--pr); font-weight:700; } .warn-txt { color:var(--ol); font-weight:700; } .bad { color:var(--bad); font-weight:700; } .tag { display:inline-block; font-size:.68rem; font-weight:700; border-radius:999px; padding:.08rem .5rem; margin-left:.25rem; vertical-align:middle; } .t-ok { background:var(--pr-soft); color:var(--pr); } .t-warn { background:var(--ol-soft); color:var(--ol); } .t-bad { background:var(--bad-soft); color:var(--bad); } .links { display:grid; gap:.5rem; margin:1rem 0; } .link-row { border:1px solid var(--line); border-radius:10px; padding:.55rem .75rem; font-size:.9rem; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap; } .link-row a { color:var(--accent); font-weight:600; text-decoration:none; word-break:break-all; } .link-row a:hover { text-decoration:underline; } footer { color:var(--muted); font-size:.8rem; border-top:1px solid var(--line); margin-top:2.8rem; padding-top:.8rem; } a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; } @media print { table { break-inside:avoid; } } @media (max-width:640px){ .wrap { padding-left:14px !important; padding-right:14px !important; } h1 { font-size:1.6rem !important; } th,td { padding:7px 5px; font-size:12.5px; } }</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<p class="kicker">Технологическая лаборатория · Аналитический разбор · 06.11.2026</p>
+<h1>Анализ ДОП «Разработка системы управления автономными миссиями БПЛА»</h1>
+<p class="sub">Разбор образовательной программы: сверка арифметики, реалистичность часов по темам, сравнение с курсом БАС Технологической лаборатории (28 занятий), оценка применимости навыков/скилов к каждому модулю, рекомендации по доработке.</p>
+<div class="tldr"><b>Вывод.</b> Программа <b>арифметически корректна</b> (434 ч = 231 т + 203 п, суммы модулей сходятся), но баланс и реалистичность <b>сильно различаются по модулям</b>. Это программа <b>инженерно-исследовательского уровня</b> (математическое моделирование, ТАУ, ИИ, автономные миссии) — она на 2–3 уровня выше нынешнего курса БАС в ТЛ (пилотирование + аэросъёмка). Три системные проблемы: <b>Модуль 1 математически «дырявый»</b> (проектные темы без часов на практику), <b>Модуль 6 «языки без практики»</b> (Python/C++/Linux — теория 34 ч при 0 практики), <b>Модуль 8 свёрнут</b> (40 ч обзора инструментов при том, что они — фундамент всех «режимов»). Рекомендуется перераспределить ~30–40 ч из теории-обзора в практику миссий и явно добавить ИИ-практику в «режимы».</div>
+<div class="steps-band" style="display:flex;gap:.9rem;flex-wrap:wrap;margin:1.2rem 0;">
+  <div style="flex:1;min-width:130px;border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem;text-align:center;background:#fbfcfe;"><b style="display:block;font-size:1.5rem;color:var(--accent);">434</b><span style="font-size:.8rem;color:var(--muted);">часа всего</span></div>
+  <div style="flex:1;min-width:130px;border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem;text-align:center;background:#fbfcfe;"><b style="display:block;font-size:1.5rem;color:var(--accent);">231/203</b><span style="font-size:.8rem;color:var(--muted);">теория/практика</span></div>
+  <div style="flex:1;min-width:130px;border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem;text-align:center;background:#fbfcfe;"><b style="display:block;font-size:1.5rem;color:var(--accent);">12</b><span style="font-size:.8rem;color:var(--muted);">модулей</span></div>
+  <div style="flex:1;min-width:130px;border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem;text-align:center;background:#fbfcfe;"><b style="display:block;font-size:1.5rem;color:var(--accent);">64</b><span style="font-size:.8rem;color:var(--muted);">темы</span></div>
+</div>
+</header>
+
+<section id="summary">
+<h2><span class="n">01</span>Сводка по модулям и арифметика</h2>
+<table>
+<tr><th>Модуль</th><th>Часы</th><th>Теор</th><th>Прак</th><th>Тем</th><th>Сверка</th><th>Оценка баланса</th><th>Статус</th></tr>
+<tr><td>1. Введение в беспилотную авиацию</td><td>5</td><td>5</td><td>0</td><td>5</td><td>OK</td><td>теория-обзор</td><td><span class="tag t-warn">внимание</span></td></tr>
+<tr><td>2. Конструкция мультироторного БПЛА</td><td>16</td><td>5</td><td>11</td><td>6</td><td>OK</td><td>сборка прототипа</td><td><span class="tag t-ok">норма</span></td></tr>
+<tr><td>3. Ручное управление полётом</td><td>36</td><td>12</td><td>24</td><td>5</td><td>OK</td><td>пилотирование (симулятор + радио)</td><td><span class="tag t-ok">норма</span></td></tr>
+<tr><td>4. Кинематика и динамика твёрдого тела</td><td>8</td><td>8</td><td>0</td><td>4</td><td>OK</td><td>чистая теория (физмат)</td><td><span class="tag t-warn">нет практики</span></td></tr>
+<tr><td>5. ТАУ цифровыми системами</td><td>18</td><td>11</td><td>7</td><td>7</td><td>OK</td><td>теория управления + расчёты</td><td><span class="tag t-warn">сложный мат-аппарат</span></td></tr>
+<tr><td>6. Программирование полётных контроллеров</td><td>74</td><td>57</td><td>17</td><td>5</td><td>OK</td><td><b>диспропорция</b>: языки без практики</td><td><span class="tag t-bad">требует правки</span></td></tr>
+<tr><td>7. ИИ для автономных миссий</td><td>96</td><td>48</td><td>48</td><td>6</td><td>OK</td><td>CV, CNN, SLAM, RL, CPU/GPU</td><td><span class="tag t-ok">самый объёмный</span></td></tr>
+<tr><td>8. Инструменты моделирования/симуляции</td><td>40</td><td>32</td><td>8</td><td>4</td><td>OK</td><td>обзор; практика мала</td><td><span class="tag t-warn">теория-обзор</span></td></tr>
+<tr><td>9. Режим 1 (взлёт/зависание/посадка)</td><td>31</td><td>9</td><td>22</td><td>7</td><td>OK</td><td>ТЗ→модель→стенд→лётные</td><td><span class="tag t-ok">цикл полный</span></td></tr>
+<tr><td>10. Режим 2 (управление по курсу)</td><td>33</td><td>9</td><td>24</td><td>7</td><td>OK</td><td>+ инерциальная навигация</td><td><span class="tag t-ok">цикл полный</span></td></tr>
+<tr><td>11. Режим 3 (траектория 2D + обход)</td><td>44</td><td>22</td><td>22</td><td>7</td><td>OK</td><td>+ ИИ в миссии</td><td><span class="tag t-ok">цикл полный</span></td></tr>
+<tr><td>12. Режим 4 (траектория 3D + обход)</td><td>33</td><td>13</td><td>20</td><td>6</td><td>OK</td><td>финальный прототип</td><td><span class="tag t-ok">цикл полный</span></td></tr>
+<tr><td><b>Итого</b></td><td><b>434</b></td><td><b>231</b></td><td><b>203</b></td><td><b>64</b></td><td><b>OK</b></td><td></td><td></td></tr>
+</table>
+<div class="note"><b>Арифметика.</b> Все суммы модулей сходятся с заявленными; итог 434 ч = 231 т + 203 п подтверждён. Единственная нумерационная дырка — в Модуле 6 <b>нет «Темы 4»</b> (после Тема 3 идёт Тема 5), что говорит о незавершённой редакции.</div>
+</section>
+
+<section id="level">
+<h2><span class="n">02</span>Уровень и позиционирование: где это в линейке ТЛ</h2>
+<p>Это не «базовое пилотирование», а <b>инженерно-исследовательский курс по автономным системам</b>. Сравнение с текущим курсом БАС ТЛ (28 занятий):</p>
+<table>
+<tr><th>Параметр</th><th>Курс БАС ТЛ (28 занятий)</th><th>Анализируемый ДОП (434 ч)</th></tr>
+<tr><td>Фокус</td><td>пилотирование, законодательство, аэросъёмка</td><td>автономные миссии: моделирование, ТАУ, ИИ</td></tr>
+<tr><td>Программирование</td><td>отсутствует</td><td>Python, C++, Linux, Arduino/ESP32/STM32/RPi (74 ч) + ИИ (96 ч)</td></tr>
+<tr><td>Математика</td><td>не требуется</td><td>кинематика/динамика (8 ч) + ТАУ (18 ч) — вузовский уровень</td></tr>
+<tr><td>Практики</td><td>симулятор+реальные полёты</td><td>симуляторы (Gazebo/AirSim), стенды, лётные испытания по 4 режимам</td></tr>
+<tr><td>Итог</td><td>зачётный полёт</td><td>автономный БПЛА, выполняющий миссии 4 уровней сложности</td></tr>
+<tr><td>Аудитория</td><td>8–11 класс</td><td>старшеклассники с алгеброй/физикой; фактически студенческий уровень</td></tr>
+</table>
+<div class="remember"><b>Вывод по позиционированию.</b> Программа годится как <b>продвинутый модуль/второй год</b> обучения БАС в ТЛ, но не как «старт с нуля». Для школьной аудитории разделы 4–8 (физмат, ТАУ, ИИ-стек) требуют либо сильной предварительной подготовки, либо понижения глубины до «ознакомительно». Рекомендуется <b>паспорт проекта</b> (см. ниже) и входной отбор.</div>
+</section>
+
+<section id="hours">
+<h2><span class="n">03</span>Реалистичность часов по модулям (экспертная оценка)</h2>
+<table>
+<tr><th>Модуль</th><th>Заявлено</th><th>Оценка реалистичности</th><th>Проблема / рекомендация</th></tr>
+<tr><td>1. Введение</td><td>5 т</td><td><span class="ok">адекватно</span></td><td>но «Актуальность/новизна/цели проекта» — это проектные позиции, требующие <span class="warn-txt">практики (0 ч)</span>: добавить 2 ч практики на оформление проектной идеи</td></tr>
+<tr><td>2. Конструкция</td><td>16 (5+11)</td><td><span class="ok">адекватно</span></td><td>сборка прототипа 11 ч — реально для одного готового набора; для группы 8–14 чел. нужно кратно больше времени/наборов</td></tr>
+<tr><td>3. Ручное управление</td><td>36 (12+24)</td><td><span class="ok">адекватно</span></td><td>«Аэросим» 12 ч + радио 12 ч — оптимум; 5 ч теории радиосвязи избыточны при 3 ч практики → <span class="warn-txt">-2 т, +2 п</span></td></tr>
+<tr><td>4. Кинематика</td><td>8 т</td><td><span class="warn-txt">завышено как «только лекции»</span></td><td>8 ч чистой теории без задач-практики малоэффективно: <span class="warn-txt">добавить 4–6 ч практики</span> (расчёты, симуляция движения) или сократить до 6 ч</td></tr>
+<tr><td>5. ТАУ</td><td>18 (11+7)</td><td><span class="warn-txt">очень плотно</span></td><td>Z-преобразование, передаточные функции, синтез алгоритмов — вузовский курс. Для школьников <span class="warn-txt">минимум 30–36 ч</span>; в текущем виде — «знакомство», не освоение. Рекомендация: расширить или перевести в факультатив</td></tr>
+<tr><td>6. Программирование контроллеров</td><td>74 (57+17)</td><td><span class="bad">диспропорция</span></td><td>Python 10 т + C++ 12 т + Linux 12 т = 34 ч <b>только теории</b> при 0 практике — нереалистично: языки осваиваются практикой. Практика же «съедается» программированием контроллеров (15/15). <b>Рекомендация:</b> перенести 10–12 ч из теории языков в практику (мини-проекты на Python/C++), сократить Linux-лекции до 6 ч (в пользу терминала)</td></tr>
+<tr><td>7. ИИ в миссиях</td><td>96 (48+48)</td><td><span class="warn-txt">амбициозно</span></td><td>CV, CNN, V-SLAM, RL (Q-learning/SARSA), CPU/GPU/FPGA/VPU — это <b>программа вуза/магистратуры</b>. 48 ч теории для школьника — поверхностно. Реалистично: <b>48 ч на ознакомительный уровень + 48 ч практики — минимум 120–144 ч</b> для «уверенного» уровня. ИЛИ сократить до узкого стека (CV + YOLO, без SLAM/RL)</td></tr>
+<tr><td>8. Инструменты моделирования/симуляции</td><td>40 (32+8)</td><td><span class="bad">инверсия теории/практики</span></td><td>Gazebo, AirSim, ROS, PySerial, прошивки — это инструменты, которые осваивают <b>руками</b>. 32 т / 8 п — перевёрнуто. Рекомендация: <b>16 т + 24 п</b> (или даже 10 т + 30 п)</td></tr>
+<tr><td>9. Режим 1</td><td>31 (9+22)</td><td><span class="ok">хорошо</span></td><td>полный цикл ТЗ→модель→синтез→симулятор→стенды→лётные. Стенд ВМГ 10 ч — отлично</td></tr>
+<tr><td>10. Режим 2</td><td>33 (9+24)</td><td><span class="ok">хорошо</span></td><td>аналогично; + инерциальная навигация</td></tr>
+<tr><td>11. Режим 3</td><td>44 (22+22)</td><td><span class="ok">хорошо</span></td><td>ИИ (8 ч) добавлен — но при этом Модуль 7 уже дал ИИ; <span class="warn-txt">проверить дублирование</span></td></tr>
+<tr><td>12. Режим 4</td><td>33 (13+20)</td><td><span class="ok">хорошо</span></td><td>финальный прототип 10 п + лётные 6 п — логичное завершение</td></tr>
+</table>
+</section>
+
+<section id="skills">
+<h2><span class="n">04</span>Применимость навыков (скилов) программы к курсу: что использовать для реализации</h2>
+<p>Ниже — как навыки проекта «Технологическая лаборатория» помогают <b>собрать, методически оформить и сопроводить</b> эту программу.</p>
+<table>
+<tr><th>Скил</th><th>Где в программе применяется</th><th>Что даёт</th></tr>
+<tr><td><b>lesson-planning</b></td><td>Модули 1–12, планирование каждого занятия</td><td>готовые планы с таймингом; особенно для 36-часового Модуля 3 и блоков «режимов» 9–12 (поурочная разбивка)</td></tr>
+<tr><td><b>teacher-lesson-planning</b></td><td>школьная аудитория 8–11 классов, разделы 4–5 (кинематика, ТАУ)</td><td>адаптация вузовской математики под уровень школьника, ключи и проверка понимания</td></tr>
+<tr><td><b>rabochiy-plan</b></td><td>весь курс как многошаговый проект</td><td>структурный центр программы, чек-листы зависимостей (модуль→тема→занятие), ресурсы диапазонами</td></tr>
+<tr><td><b>quiz-generator / kim-testy</b></td><td>входная диагностика, зачёты по модулям 1, 2, 4, 5, 6, 8</td><td>контрольные и тесты с ключами (теория ТАУ, языки, инструменты) — «проверка понимания», а не только лекции</td></tr>
+<tr><td><b>xlsx</b></td><td>пересчёт и нормирование часов (этот файл)</td><td>финансовая/кадровая модель: тарификация преподавателей по часам, расписание, смета расходников</td></tr>
+<tr><td><b>word</b></td><td>программа ДОП, пояснительная записка, ТЗ к режимам 1–4, паспорта стендов</td><td>ГОСТ-оформление документов по каждому «режиму»</td></tr>
+<tr><td><b>pdf</b></td><td>выдача программы, памяток, чек-листов</td><td>PDF-версии для печати/рассылки</td></tr>
+<tr><td><b>presentation</b></td><td>защита проектов (Модули 9–12), презентация программы для родителей/администрации</td><td>готовые PPTX-выступления</td></tr>
+<tr><td><b>uchebny-portal</b></td><td>перевод программы в онлайн-курс</td><td>постраничный портал: конспекты занятий, словарь терминов (SLAM, Z-преобразование, PID), самопроверка</td></tr>
+<tr><td><b>websites</b></td><td>внутренний хаб программы</td><td>локальный HTML-дашборд с модулями, прогрессом групп</td></tr>
+<tr><td><b>teacher-interactive-board</b></td><td>интерактивные занятия Модулей 1, 3, 5</td><td>интерактивная доска с заданиями для урока</td></tr>
+<tr><td><b>paket-dokumentov</b></td><td>памятки/журналы на каждого ученика</td><td>пакетная генерация журналов сопровождения, дорожных карт, ТЗ на стенды по шаблону</td></tr>
+<tr><td><b>partner-predlozhenie</b></td><td>привлечение партнёров (вузы, индустрия) для Модулей 7–8 (ИИ, инструменты)</td><td>предложение о сотрудничестве, паспорт проектной задачи для предприятия</td></tr>
+<tr><td><b>1c-vygruzki</b></td><td>финансовое сопровождение программы</td><td>сверка сметы/расходников с 1С-выгрузками (если программа финансируется по гранту)</td></tr>
+<tr><td><b>dogovor-review</b></td><td>закупка БПЛА, контроллеров, стендов</td><td>проверка договоров поставки оборудования</td></tr>
+<tr><td><b>gitx</b></td><td>командная разработка кода (Python/C++/ROS) в программе курса</td><td>ведение репозиториев проектов учеников, версионирование кода миссий</td></tr>
+<tr><td><b>sasha</b></td><td>редактура текстов программы, памяток, ТЗ</td><td>вычитка русского текста методических документов</td></tr>
+<tr><td><b>kontent-kommunikacii</b></td><td>анонсы набора, посты о достижениях группы</td><td>новости и анонсы для родительских чатов/соцсетей</td></tr>
+<tr><td><b>deep-research</b></td><td>актуализация Модулей 7–8 (ИИ-стек, инструменты симуляции)</td><td>исследование с источниками по свежим ИИ-инструментам и симуляторам</td></tr>
+<tr><td><b>cli-anything</b></td><td>симуляторы (Gazebo/AirSim), ROS, инструменты анализа</td><td>управление специализированным ПО через CLI (если потребуется автоматизация)</td></tr>
+<tr><td><b>publikaciya-sayta</b></td><td>публикация онлайн-версии курса для учеников</td><td>деплой портала курса на хостинг</td></tr>
+<tr><td><b>skill-creator</b></td><td>типовой цикл «режим 1→4» (ТЗ→модель→синтез→стенд→лётные)</td><td>превратить повторяющийся цикл в переиспользуемый «навык построения автономного режима»</td></tr>
+</table>
+<div class="tip"><b>Вывод по скилам.</b> Программа <b>полностью реализуема</b> имеющимся инструментарием. Ядро: <b>lesson-planning + rabochiy-plan + uchebny-portal</b> (построение курса), <b>quiz-generator/kim-testy</b> (контроль), <b>xlsx + word + pdf</b> (оформление), <b>skill-creator</b> (упаковка цикла «режимов» в переиспользуемый шаблон). Для инженерной части — <b>gitx</b> (код учеников) и <b>cli-anything</b> (симуляторы).</div>
+</section>
+
+<section id="issues">
+<h2><span class="n">05</span>Системные проблемы и что исправить</h2>
+<div class="warn"><b>1. Дыра в нумерации Модуля 6.</b> Нет «Темы 4» (после «ОС Linux» сразу «Тема 5»). Не завершена редакция — добавить недостающую тему (например, «Среды разработки и отладка: IDE, Git, деплой на контроллер»).</div>
+<div class="warn"><b>2. Модуль 6: языки без практики.</b> Python (10 т) + C++ (12 т) + Linux (12 т, из них 2 п) — 34 ч теории при 0/2 практики. Языки программирования нельзя выучить лекциями. Перераспределить: −10 т языков, +10 п (мини-проекты по 2–4 ч).</div>
+<div class="warn"><b>3. Модуль 8: инструменты — «обзор вместо рук».</b> Gazebo/AirSim/ROS/прошивки осваиваются практикой, а здесь 32 т/8 п. Инвертировать: 16 т + 24 п.</div>
+<div class="warn"><b>4. Модуль 7 (ИИ, 96 ч) — вузовский горизонт.</b> Для школьников реалистичен ознакомительный уровень: оставить CV+CNN (32 ч), V-SLAM и RL свести к «обзору» (по 8–12 ч), ускорители — ознакомительно (8 ч). Либо позиционировать программу на 1–2 курса колледжа.</div>
+<div class="note"><b>5. Модуль 1 «проектные темы без практики».</b> «Актуальность», «Цели/задачи проекта» — это работа над паспортом проекта, а не лекция. Добавить 2–4 ч практики (оформление паспорта, «Пять почему»).</div>
+<div class="note"><b>6. Модули 4 и 5 (физмат) без расчётной практики.</b> Кинематика (8 т, 0 п) и ТАУ (11 т/7 п) — для школьников недостаточно задач. Добавить практику на симуляторах движения/Matlab Online, либо сократить.</div>
+<div class="tip"><b>7. Дублирование ИИ.</b> Модуль 7 даёт ИИ-стек, но «Использование ИИ в автономных миссиях» снова звучит в Модуле 11 (8 ч) и «V-SLAM» в Модуле 7. Свести во единый сквозной трек ИИ, чтобы не повторяться.</div>
+</section>
+
+<section id="rec">
+<h2><span class="n">06</span>Рекомендуемый план доработки (что сделать первым делом)</h2>
+<table>
+<tr><th>Приоритет</th><th>Действие</th><th>Затрагивает</th></tr>
+<tr><td><span class="ok">P1</span></td><td>Добавить пропущенную Тему 4 в Модуль 6 (IDE/отладка/Git)</td><td>Модуль 6</td></tr>
+<tr><td><span class="ok">P1</span></td><td>Перераспределить 10–12 ч: из теории языков (М6) и обзора инструментов (М8) в практику</td><td>М6, М8</td></tr>
+<tr><td><span class="ok">P1</span></td><td>Добавить практику в Модуль 1 (паспорт проекта) и Модуль 4 (расчётные задачи)</td><td>М1, М4</td></tr>
+<tr><td><span class="warn-txt">P2</span></td><td>Свести ИИ-трек в единый сквозной модуль; Модуль 11 — только применение (без повтора теории)</td><td>М7, М11</td></tr>
+<tr><td><span class="warn-txt">P2</span></td><td>Разработать входную диагностику и отбор (школьники vs студенческий трек)</td><td>весь курс</td></tr>
+<tr><td><span class="warn-txt">P2</span></td><td>Подготовить смету/расписание через xlsx (группы, ставки, расходники)</td><td>организация</td></tr>
+<tr><td><span class="warn-txt">P3</span></td><td>Собрать онлайн-портал курса (uchebny-portal) с конспектами и словарём терминов</td><td>весь курс</td></tr>
+<tr><td><span class="warn-txt">P3</span></td><td>Перевести цикл «режим 1–4» в переиспользуемый шаблон (skill-creator)</td><td>М9–М12</td></tr>
+</table>
+</section>
+
+<footer>
+<p>«Технологическая лаборатория» · аналитический разбор ДОП «Разработка системы управления автономными миссиями БПЛА» · сформировано 06.11.2026. Основано на файле ДОП БАС.xlsx (434 ч, 12 модулей, 64 темы). Оценки реалистичности — экспертные, для школьной аудитории 8–11 классов ТЛ.</p>
+</footer>
+</main>
+</body>
+</html>
