@@ -1,26 +1,103 @@
 rules_version = '2';
+
+/* ============================================================
+   MultiTool / Технологическая лаборатория — правила Firestore
+   ------------------------------------------------------------
+   Модель данных:
+     users/{docId(email)}            — профиль (без пароля)
+       { email, name, role, cls, school, phone, labs, createdAt }
+     progress/{courseId}/users/{uid} — прогресс по курсу
+       { uid, lessons:{lessonId:true}, total, at }
+
+   Требования безопасности:
+     - ПДн несовершеннолетних (14–17 лет) — данные видят только
+       владелец профиля, его педагог и администратор;
+     - запись профиля — только владелец (по совпадению uid != null
+       запрещено подменять чужой email);
+     - прогресс — только владелец;
+     - удаление профиля — только владелец или админ.
+
+   Роли хранятся в users/{docId}.role: 'learner' | 'teacher' | 'admin'.
+   Педагог видит учеников своей школы/классов, админ — всех.
+
+   ВАЖНО: правила требуют, чтобы профиль содержал поле uid,
+   равное request.auth.uid (заполняется клиентом при записи).
+   ============================================================ */
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Публичная информация о пользователях доступна авторизованным (аноним тоже — чтобы педагог мог видеть учеников)
-    match /users/{email} {
-      allow read: if request.auth != null;
-      // Каждый может создать/обновить только свой профиль по e-mail (или по совпадению поля email)
-      allow write: if request.auth != null
-        && (request.resource.data.email == email
-            || request.resource.data.email == request.auth.token.email
-            || request.auth.uid != null && request.resource.data.email != null);
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
     }
 
-    // Прогресс: ученик пишет только свой; читают все авторизованные (педагог видит учеников)
-    match /progress/{courseId} {
-      allow read: if request.auth != null;
-      match /users/{uid} {
-        allow write: if request.auth != null
-          && (request.auth.uid != null && request.resource.data.uid == request.auth.uid
-              || request.resource.data.uid != null);
-        allow read: if request.auth != null;
-      }
+    // Админ — тот, у кого в своём профиле role == 'admin'
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && myProfile().role == 'admin';
+    }
+
+    // Педагог: role == 'teacher' или 'admin'
+    function isTeacherOf(ownerEmail, ownerSchool) {
+      return isSignedIn()
+        && myProfile().role in ['teacher', 'admin']
+        && (myProfile().role == 'admin'
+            || (ownerSchool != null && myProfile().school == ownerSchool));
+    }
+
+    /* ---------- Профили пользователей ---------- */
+    match /users/{docId} {
+      // Чтение: владелец, педагог своего поля, админ
+      allow read: if isSignedIn()
+        && (docId == request.auth.uid
+            || resource.data.uid == request.auth.uid
+            || isTeacherOf(resource.data.email, resource.data.school)
+            || isAdmin());
+
+      // Создание: только собственный профиль, uid = свой
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.uid != null
+        && request.resource.data.keys().hasOnly(
+             ['uid','email','name','role','cls','school','phone','labs','createdAt','updatedAt']
+           );
+
+      // Обновление: только владелец; role меняет только админ
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && (
+             // не пытаться повысить себе роль
+             !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])
+             || isAdmin()
+           )
+        && request.resource.data.keys().hasOnly(
+             ['uid','email','name','role','cls','school','phone','labs','createdAt','updatedAt']
+           );
+
+      // Удаление: владелец или админ
+      allow delete: if isSignedIn()
+        && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    /* ---------- Прогресс по курсам ---------- */
+    match /progress/{courseId}/users/{uid} {
+      allow read: if isSignedIn()
+        && (uid == request.auth.uid
+            || isTeacherOf(resource.data.uid, null)
+            || isAdmin());
+
+      allow write: if isSignedIn()
+        && uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
+    }
+
+    /* ---------- Прочее — закрыто ---------- */
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

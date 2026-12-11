@@ -65,6 +65,7 @@
     if (!cloud.enabled || !cloud.db || !profile) return;
     var d = {
       email: safeEmail(profile.email),
+      uid: String(cloud.uid || profile.uid || ''),
       name: String(profile.name || ''),
       role: profile.role === 'teacher' ? 'teacher' : (profile.role === 'admin' ? 'admin' : 'learner'),
       cls: String(profile.cls || ''),
