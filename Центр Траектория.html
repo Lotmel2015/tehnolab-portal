@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Центр «Траектория» — КНИТУ-КАИ</title>
+<meta name="description" content="Центр сквозной инженерной подготовки «Траектория» КНИТУ-КАИ: школа → вуз → предприятие. Аэрокосмическая техника, БАС, робототехника, ИТ в инженерии, цифровое производство.">
+<style>
+:root{--bg:#0B0E13;--card:#141922;--line:#262B36;--ink:#EDEFF4;--mut:#8B90A0;--acc:#2D7AFF;--ok:#00D68F;--warn:#FFAA00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,14,19,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.logo{font-weight:800;letter-spacing:-.01em}
+.logo span{color:var(--acc)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14.5px}
+nav ul a{color:var(--mut)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14.5px}
+.btn-p{background:var(--acc);color:#fff}
+.btn-g{border:1px solid var(--line);color:var(--ink)}
+header.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font:600 11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(45,122,255,.4);background:rgba(45,122,255,.1);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+.lede{font-size:18px;color:#C3C8D4;max-width:74ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 11.5px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:5px 10px;color:var(--mut)}
+.chip.hl{color:var(--acc);border-color:rgba(45,122,255,.45)}
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 26px;max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card .n{font:700 12px ui-monospace,monospace;letter-spacing:.1em;color:var(--acc);margin-bottom:8px}
+.card h3{font-size:17px;margin:0 0 8px}
+.card p{margin:0;color:#B7BDCA;font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--card);color:var(--mut);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(45,122,255,.16);color:var(--acc);font-weight:700;margin-bottom:10px}
+.note{background:rgba(0,214,143,.07);border:1px solid rgba(0,214,143,.3);border-radius:14px;padding:18px 20px;margin-top:20px}
+.note b{color:var(--ok)}
+footer{padding:38px 0 60px;color:var(--mut);font-size:13.5px}
+footer a{color:var(--acc)}
+@media(max-width:720px){nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo">Центр <span>«Траектория»</span></div>
+  <ul>
+    <li><a href="#path">Траектория</a></li>
+    <li><a href="#enter">Поступление</a></li>
+    <li><a href="#projects">Проекты</a></li>
+    <li><a href="#people">Наставники</a></li>
+    <li><a href="#results">Результаты</a></li>
+  </ul>
+  <a class="btn btn-p" href="#enter">Записаться</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tag">КНИТУ-КАИ · сквозная инженерная подготовка</span>
+  <h1>Траектория<br><span>от проекта к профессии</span></h1>
+  <p class="lede">Центр «Траектория» объединяет школьников 8–11 классов, студентов и предприятия в одном контуре: участник входит школьником, продолжает тот же проект в вузе и выходит с ним на предприятие — с портфолио, прототипом и реальными перспективами трудоустройства.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="#enter">Как поступить</a>
+    <a class="btn btn-g" href="#path">Путь участника</a>
+  </div>
+  <div class="chips">
+    <span class="chip hl">Аэрокосмическая техника</span>
+    <span class="chip hl">Беспилотные системы (БАС)</span>
+    <span class="chip hl">Робототехника и мехатроника</span>
+    <span class="chip hl">ИТ в инженерии</span>
+    <span class="chip hl">Цифровое производство</span>
+  </div>
+</div></header>
+
+<section id="path"><div class="wrap">
+  <h2>Как устроена траектория</h2>
+  <p class="sub">Пять этапов, на каждом — свой формат работы и ответственный наставник. Переход между этапами закреплён за наставником: именно там чаще всего теряются участники и проекты.</p>
+  <div class="grid">
+    <div class="card"><div class="n">8–9 класс</div><h3>Вход и пробы</h3><p>Диагностика интересов, знакомство с направлениями, первые мини-проекты. Выбор 1–2 направлений на пробу. Ученик — соавтор маршрута.</p></div>
+    <div class="card"><div class="n">10–11 класс</div><h3>Проект и портфолио</h3><p>Реальная задача от партнёра, проектирование, прототип, защита перед экспертным жюри. Портфолио для поступления. Ученик — автор.</p></div>
+    <div class="card"><div class="n">1–2 курс</div><h3>Команда и задача</h3><p>Включение в студенческие конструкторские бюро, задача от предприятия, первый реальный результат.</p></div>
+    <div class="card"><div class="n">3–4 курс</div><h3>Результат</h3><p>Курсовой и диплом по задаче предприятия, стажировка, работающий прототип, публикация, патент.</p></div>
+    <div class="card"><div class="n">Выпуск</div><h3>Переход на предприятие</h3><p>Трудоустройство, наставничество, продолжение темы в магистратуре. Цикл замыкается.</p></div>
+  </div>
+  <div class="note"><b>Главный принцип:</b> схема названа сквозной, только когда тема проекта переходит с этапа на этап, а не начинается заново каждый год.</div>
+</div></section>
+
+<section id="enter"><div class="wrap">
+  <h2>Как попасть в центр</h2>
+  <p class="sub">Простой маршрут: заявка → профпроба → выбор трека → включение в команду.</p>
+  <div class="steps">
+    <div class="step"><b>Оставить заявку</b><br>Через форму объединения или у координатора.</div>
+    <div class="step"><b>Прийти на профпробу</b><br>Познакомиться с направлениями и наставниками.</div>
+    <div class="step"><b>Выбрать трек</b><br>Определиться с 1–2 направлениями.</div>
+    <div class="step"><b>Войти в команду</b><br>Получить наставника и первую задачу.</div>
+  </div>
+  <div class="note" style="background:rgba(255,170,0,.08);border-color:rgba(255,170,0,.35)"><b style="color:var(--warn)">Сроки:</b> первое зачисление школьников — апрель 2027, первый учебный год — сентябрь 2027.</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Реестр задач и проектов</h2>
+  <p class="sub">Реальные задачи от предприятий-партнёров с описанием результата. Проект переходит с этапа на этап.</p>
+  <table>
+    <tr><th>Задача</th><th>Партнёр</th><th>Этап</th><th>Результат</th></tr>
+    <tr><td><b>Полётное задание для учебного квадрокоптера</b></td><td>предприятие-партнёр</td><td>10–11 класс</td><td>выполненная миссия, протокол</td></tr>
+    <tr><td><b>Деталь для наблюдательного квадрокоптера (КОМПАС-3D)</b></td><td>предприятие-партнёр</td><td>10–11 класс</td><td>3D-модель, чертёж</td></tr>
+    <tr><td><b>Макет узла для авиастроения</b></td><td>предприятие-партнёр</td><td>1–2 курс</td><td>работающий прототип</td></tr>
+  </table>
+</div></section>
+
+<section id="people"><div class="wrap">
+  <h2>Наставники и роли</h2>
+  <p class="sub">У каждого перехода — ответственный с выделенным временем.</p>
+  <div class="grid">
+    <div class="card"><h3>Педагог школы</h3><p>Ведёт участника на этапе проб и мини-проекта.</p></div>
+    <div class="card"><h3>Наставник-студент</h3><p>Сопровождает команды школьников в СКБ.</p></div>
+    <div class="card"><h3>Ведущий инженер</h3><p>Инженерные треки, соревнования, оборудование.</p></div>
+    <div class="card"><h3>Наставник от предприятия</h3><p>Ставит реальную задачу и принимает результат.</p></div>
+    <div class="card"><h3>Педагог-психолог</h3><p>Профдиагностика и сопровождение подростков.</p></div>
+    <div class="card"><h3>Методист</h3><p>Паспорт проекта, критерии, программы, обучение педагогов.</p></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Что получает участник</h2>
+  <p class="sub">Реальный результат на выходе, а не только сертификат.</p>
+  <div class="grid">
+    <div class="card"><h3>Портфолио проектов</h3><p>Паспорт проекта с этапами и результатами — от 8 класса до предприятия.</p></div>
+    <div class="card"><h3>Прототип</h3><p>Работающая модель, устройство или программа, проверенная на практике.</p></div>
+    <div class="card"><h3>Грант или патент</h3><p>Оформление разработки: заявка на грант, патентование, публикация.</p></div>
+    <div class="card"><h3>Поступление и работа</h3><p>Целевое обучение, стажировка, трудоустройство на предприятии-партнёре.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>С кем мы работаем</h2>
+  <p class="sub">Центр — интегратор, а не дублёр: он координирует уже работающие структуры вуза и партнёров.</p>
+  <div class="chips">
+    <span class="chip">СУНЦ «Инженерный лицей-интернат»</span>
+    <span class="chip">ПИШ и инженерные классы</span>
+    <span class="chip">Детский центр БПЛА</span>
+    <span class="chip">Корпоративный институт</span>
+    <span class="chip">ЦДО «Интеллект»</span>
+    <span class="chip">Студенческие СКБ</span>
+    <span class="chip">Авиастроительные предприятия</span>
+    <span class="chip">Школы-партнёры</span>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Центр «Траектория» КНИТУ-КАИ · школа → вуз → предприятие<br>
+  Обработка персональных данных — по <a href="00_Документы/politika-pdn.html">политике ПДн</a>. Для участников младше 18 лет — согласие родителей.
+</div></footer>
+</body>
+</html>
