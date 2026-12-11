@@ -1406,10 +1406,31 @@ body { overflow-x: hidden; }
           <input id="tlFunnelSkb" type="number" min="0" value="84" oninput="tlFunnelCalc()" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
         </label>
       </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;"><button class="btn btn-ghost" type="button" onclick="tlFunnelFromReg()" style="padding:8px 14px;font-size:13px;">Взять данные из реестра проектов</button><span id="tlFunnelSrc" style="font-size:12.5px;color:var(--muted);"></span></div>
       <div id="tlFunnelOut" style="margin-top:16px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg-card);font-size:14.5px;"></div>
     </div>
 
     <script>
+    window.tlFunnelFromReg = function () {
+      var list = [];
+      try { list = (window.tlProjectRegistry && window.tlProjectRegistry.list()) || []; } catch (e) { list = []; }
+      if (!list.length) {
+        var s = document.getElementById('tlFunnelSrc');
+        if (s) s.textContent = 'В реестре пока нет проектов — добавьте их ниже.';
+        return;
+      }
+      var cnt = {};
+      list.forEach(function (p) { cnt[p.stage] = (cnt[p.stage] || 0) + 1; });
+      var total = list.length;
+      var proj = total - (cnt['Пробa'] || 0);
+      var skb = (cnt['СКБ'] || 0) + (cnt['Результат'] || 0) + (cnt['Предприятие'] || 0);
+      var setv = function (id, v) { var e = document.getElementById(id); if (e) e.value = v; };
+      setv('tlFunnelIn', total); setv('tlFunnelProj', proj); setv('tlFunnelSkb', skb);
+      var s2 = document.getElementById('tlFunnelSrc');
+      if (s2) s2.textContent = 'Источник: реестр (' + total + ' проектов)';
+      if (typeof window.tlFunnelCalc === 'function') window.tlFunnelCalc();
+    };
+
     function tlFunnelCalc() {
       var g = function (id) { var e = document.getElementById(id); var v = e ? parseInt(e.value, 10) : 0; return isFinite(v) && v > 0 ? v : 0; };
       var inn = g('tlFunnelIn'), proj = g('tlFunnelProj'), skb = g('tlFunnelSkb');
