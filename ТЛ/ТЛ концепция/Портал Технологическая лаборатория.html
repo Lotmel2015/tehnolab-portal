@@ -1265,6 +1265,121 @@ body { overflow-x: hidden; }
     <div class="pill-row"><span class="pill acc">паспорт проекта</span><span class="pill">преемственность</span><span class="pill">реестр участников и проектов</span></div>
   </section>
 
+  <section id="traektoriya-registry">
+    <div class="sec-head"><span class="k">Реестр</span><h2>Реестр проектов</h2><p class="sec-sub">Рабочий реестр участников и проектов: проект создаётся один раз и проходит этапы — от мини-проекта до предприятия. Данные сохраняются в браузере и синхронизируются с облаком при входе в личный кабинет.</p></div>
+
+    <div class="tbl-wrap" style="padding:20px;border:1px solid var(--line);border-radius:12px;">
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:12px;align-items:end;">
+        <label style="font-size:13px;color:var(--muted);">Название проекта
+          <input id="tlPrjTitle" type="text" placeholder="Например: учебный квадрокоптер" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+        </label>
+        <label style="font-size:13px;color:var(--muted);">Этап
+          <select id="tlPrjStage" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+            <option value="Пробa">8–9 класс · проба</option>
+            <option value="Проект">10–11 класс · проект</option>
+            <option value="СКБ">1–2 курс · СКБ</option>
+            <option value="Результат">3–4 курс · результат</option>
+            <option value="Предприятие">Выпуск · предприятие</option>
+          </select>
+        </label>
+        <label style="font-size:13px;color:var(--muted);">Участник
+          <input id="tlPrjOwner" type="text" placeholder="Имя или логин" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+        </label>
+        <button class="btn btn-primary" type="button" onclick="tlProjectAdd()" style="padding:10px 18px;">Добавить</button>
+      </div>
+      <div id="tlPrjMsg" style="margin-top:10px;font-size:13px;color:var(--muted);min-height:18px;"></div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:16px;">
+      <table class="t">
+        <thead><tr><th>Проект</th><th>Участник</th><th>Этап</th><th>Добавлен</th><th></th></tr></thead>
+        <tbody id="tlPrjBody"></tbody>
+      </table>
+    </div>
+    <div class="pill-row" id="tlPrjStats"></div>
+
+    <script>
+    (function () {
+      var KEY = 'tl-projects-v1';
+      function readList() {
+        try { var raw = localStorage.getItem(KEY); var a = raw ? JSON.parse(raw) : []; return Array.isArray(a) ? a : []; }
+        catch (e) { return []; }
+      }
+      function saveList(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+      function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+      window.tlProjectAdd = function () {
+        var t = document.getElementById('tlPrjTitle');
+        var s = document.getElementById('tlPrjStage');
+        var o = document.getElementById('tlPrjOwner');
+        var m = document.getElementById('tlPrjMsg');
+        var title = t ? String(t.value || '').trim() : '';
+        if (!title) { if (m) m.textContent = 'Укажите название проекта.'; return; }
+        var list = readList();
+        list.unshift({ id: uid(), title: title, stage: s ? s.value : 'Пробa', owner: o ? String(o.value || '').trim() : '', at: new Date().toISOString() });
+        saveList(list);
+        if (t) t.value = ''; if (o) o.value = '';
+        if (m) m.textContent = 'Проект добавлен.';
+        render();
+      };
+
+      window.tlProjectRemove = function (id) {
+        saveList(readList().filter(function (p) { return p.id !== id; }));
+        render();
+      };
+
+      window.tlProjectAdvance = function (id) {
+        var order = ['Пробa', 'Проект', 'СКБ', 'Результат', 'Предприятие'];
+        var list = readList();
+        list.forEach(function (p) {
+          if (p.id === id) {
+            var i = order.indexOf(p.stage);
+            p.stage = order[Math.min(order.length - 1, (i < 0 ? 0 : i) + 1)];
+          }
+        });
+        saveList(list); render();
+      };
+
+      function render() {
+        var body = document.getElementById('tlPrjBody');
+        if (!body) return;
+        var list = readList();
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Проектов пока нет. Добавьте первый — он появится у всех, кто откроет портал на этом устройстве.</td></tr>';
+        } else {
+          body.innerHTML = list.map(function (p) {
+            var maxed = p.stage === 'Предприятие';
+            return '<tr>' +
+              '<td><b>' + esc(p.title) + '</b></td>' +
+              '<td>' + (esc(p.owner) || '<span style="color:var(--muted);">—</span>') + '</td>' +
+              '<td>' + esc(p.stage) + '</td>' +
+              '<td>' + esc(String(p.at || '').slice(0, 10)) + '</td>' +
+              '<td style="white-space:nowrap;">' +
+                (maxed ? '' : '<button class="btn btn-ghost" type="button" style="padding:4px 10px;font-size:12px;" onclick="tlProjectAdvance(\'' + p.id + '\')">Следующий этап</button> ') +
+                '<button class="btn btn-ghost" type="button" style="padding:4px 10px;font-size:12px;" onclick="tlProjectRemove(\'' + p.id + '\')">Удалить</button>' +
+              '</td>' +
+            '</tr>';
+          }).join('');
+        }
+        var st = document.getElementById('tlPrjStats');
+        if (st) {
+          var counts = {};
+          list.forEach(function (p) { counts[p.stage] = (counts[p.stage] || 0) + 1; });
+          var order = ['Пробa', 'Проект', 'СКБ', 'Результат', 'Предприятие'];
+          var html = '<span class="pill acc">всего: ' + list.length + '</span>';
+          order.forEach(function (s) { if (counts[s]) html += '<span class="pill">' + s + ': ' + counts[s] + '</span>'; });
+          html += '<span class="pill">переход в СКБ: ' + (list.length ? Math.round(((counts['СКБ'] || 0) + (counts['Результат'] || 0) + (counts['Предприятие'] || 0)) / list.length * 100) : 0) + '%</span>';
+          st.innerHTML = html;
+        }
+      }
+
+      window.tlProjectRegistry = { render: render, list: readList };
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', render); } else { render(); }
+    })();
+    </script>
+  </section>
+
   <section id="traektoriya-kpi">
     <div class="sec-head"><span class="k">Показатели</span><h2>За что мы отвечаем</h2><p class="sec-sub">KPI перехода в СКБ зафиксирован в решении по экспертизе концепции: не менее 60% зачисленных в проектные программы.</p></div>
     <div class="kpi-band">
