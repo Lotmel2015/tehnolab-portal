@@ -1277,6 +1277,44 @@ body { overflow-x: hidden; }
       <div class="rl">Как считаем</div>
       <p style="margin:6px 0 0;">Единица учёта — <b>участник</b> с записью в реестре. Переход засчитывается, когда участник вошёл в проектную команду СКБ и его работа отмечена в паспорте проекта. Охват мероприятий и число школьников считаются по одной методике — иначе показатель не защитить.</p>
     </div>
+
+    <div class="tbl-wrap" style="margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:12px;">
+      <h5 style="margin:0 0 14px;font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);">Калькулятор воронки</h5>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
+        <label style="font-size:13px;color:var(--muted);">Пришло на пробы
+          <input id="tlFunnelIn" type="number" min="0" value="200" oninput="tlFunnelCalc()" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+        </label>
+        <label style="font-size:13px;color:var(--muted);">Завершили проект
+          <input id="tlFunnelProj" type="number" min="0" value="120" oninput="tlFunnelCalc()" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+        </label>
+        <label style="font-size:13px;color:var(--muted);">Вошли в СКБ
+          <input id="tlFunnelSkb" type="number" min="0" value="84" oninput="tlFunnelCalc()" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+        </label>
+      </div>
+      <div id="tlFunnelOut" style="margin-top:16px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg-card);font-size:14.5px;"></div>
+    </div>
+
+    <script>
+    function tlFunnelCalc() {
+      var g = function (id) { var e = document.getElementById(id); var v = e ? parseInt(e.value, 10) : 0; return isFinite(v) && v > 0 ? v : 0; };
+      var inn = g('tlFunnelIn'), proj = g('tlFunnelProj'), skb = g('tlFunnelSkb');
+      var pct = function (a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; };
+      var toSkb = pct(skb, inn);
+      var target = 60;
+      var ok = toSkb >= target;
+      var color = ok ? '#00D68F' : (toSkb >= 45 ? '#FFAA00' : '#FF5C5C');
+      var verdict = ok ? 'цель достигнута' : (toSkb >= 45 ? 'почти — нужно ещё ' + (target - toSkb).toFixed(1) + ' п.п.' : 'ниже цели на ' + (target - toSkb).toFixed(1) + ' п.п.');
+      var out = document.getElementById('tlFunnelOut');
+      if (!out) return;
+      out.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;">' +
+        '<div><b style="font-size:26px;color:' + color + ';">' + toSkb + '%</b><div style="font-size:12.5px;color:var(--muted);">переход в СКБ (цель ≥ 60%)</div></div>' +
+        '<div><b style="font-size:18px;">' + verdict + '</b><div style="font-size:12.5px;color:var(--muted);">' + skb + ' из ' + inn + ' участников</div></div>' +
+        '</div>' +
+        '<div style="margin-top:12px;font-size:13px;color:var(--muted);">Доходят до завершения проекта: <b style="color:var(--ink);">' + pct(proj, inn) + '%</b> (' + proj + ' из ' + inn + ') · из завершивших в СКБ: <b style="color:var(--ink);">' + pct(skb, proj) + '%</b></div>';
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', tlFunnelCalc); } else { tlFunnelCalc(); }
+    </script>
   </section>
 
   <section id="traektoriya-spo">
