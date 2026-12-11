@@ -1453,6 +1453,113 @@ body { overflow-x: hidden; }
     </script>
   </section>
 
+  <section id="traektoriya-partners">
+    <div class="sec-head"><span class="k">Партнёры</span><h2>Доска договорённостей</h2><p class="sec-sub">Партнёр считается подключённым не по подписи в протоколе, а по задаче с описанием результата и наставнику с выделенным временем. Этапы: интерес → встреча → задача → соглашение → софинансирование.</p></div>
+
+    <div class="tbl-wrap" style="padding:20px;border:1px solid var(--line);border-radius:12px;">
+      <div style="display:grid;grid-template-columns:1.6fr 1.2fr auto;gap:12px;align-items:end;">
+        <label style="font-size:13px;color:var(--muted);">Партнёр
+          <input id="tlPartName" type="text" placeholder="Предприятие или организация" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+        </label>
+        <label style="font-size:13px;color:var(--muted);">Этап договорённости
+          <select id="tlPartStage" style="width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);font:14px var(--f-body);">
+            <option value="Интерес">Интерес</option>
+            <option value="Встреча">Встреча</option>
+            <option value="Задача">Задача с ТЗ</option>
+            <option value="Соглашение">Соглашение</option>
+            <option value="Софинансирование">Софинансирование</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="button" onclick="tlPartnerAdd()" style="padding:10px 18px;">Добавить</button>
+      </div>
+      <div id="tlPartMsg" style="margin-top:10px;font-size:13px;color:var(--muted);min-height:18px;"></div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:16px;">
+      <table class="t">
+        <thead><tr><th>Партнёр</th><th>Этап</th><th>Обновлено</th><th></th></tr></thead>
+        <tbody id="tlPartBody"></tbody>
+      </table>
+    </div>
+    <div class="pill-row" id="tlPartStats"></div>
+
+    <div class="result-band" style="margin-top:18px;">
+      <div class="rl">Что даём и что просим</div>
+      <p style="margin:6px 0 0;"><b>Даём:</b> команду, знакомую с их задачей; право отбора лучших; совместный проект в портфолио; методику и сопровождение. <b>Просим:</b> 1–2 задачи с описанием результата; наставника с выделенным временем; доступ на площадку; софинансирование.</p>
+    </div>
+
+    <script>
+    (function () {
+      var KEY = 'tl-partners-v1';
+      var ORDER = ['Интерес', 'Встреча', 'Задача', 'Соглашение', 'Софинансирование'];
+      function readList() {
+        try { var raw = localStorage.getItem(KEY); var a = raw ? JSON.parse(raw) : []; return Array.isArray(a) ? a : []; }
+        catch (e) { return []; }
+      }
+      function saveList(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+      function uid() { return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+      window.tlPartnerAdd = function () {
+        var n = document.getElementById('tlPartName');
+        var s = document.getElementById('tlPartStage');
+        var m = document.getElementById('tlPartMsg');
+        var name = n ? String(n.value || '').trim() : '';
+        if (!name) { if (m) m.textContent = 'Укажите название партнёра.'; return; }
+        var list = readList();
+        list.unshift({ id: uid(), name: name, stage: s ? s.value : 'Интерес', at: new Date().toISOString() });
+        saveList(list);
+        if (n) n.value = '';
+        if (m) m.textContent = 'Партнёр добавлен.';
+        render();
+      };
+      window.tlPartnerRemove = function (id) { saveList(readList().filter(function (p) { return p.id !== id; })); render(); };
+      window.tlPartnerAdvance = function (id) {
+        var list = readList();
+        list.forEach(function (p) {
+          if (p.id === id) { var i = ORDER.indexOf(p.stage); p.stage = ORDER[Math.min(ORDER.length - 1, (i < 0 ? 0 : i) + 1)]; p.at = new Date().toISOString(); }
+        });
+        saveList(list); render();
+      };
+
+      function render() {
+        var body = document.getElementById('tlPartBody');
+        if (!body) return;
+        var list = readList();
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Партнёров пока нет. Начните с тех, у кого есть реальная задача и инженер, готовый быть наставником.</td></tr>';
+        } else {
+          body.innerHTML = list.map(function (p) {
+            var last = p.stage === 'Софинансирование';
+            return '<tr>' +
+              '<td><b>' + esc(p.name) + '</b></td>' +
+              '<td>' + esc(p.stage) + '</td>' +
+              '<td>' + esc(String(p.at || '').slice(0, 10)) + '</td>' +
+              '<td style="white-space:nowrap;">' +
+                (last ? '' : '<button class="btn btn-ghost" type="button" style="padding:4px 10px;font-size:12px;" onclick="tlPartnerAdvance(\'' + p.id + '\')">Дальше</button> ') +
+                '<button class="btn btn-ghost" type="button" style="padding:4px 10px;font-size:12px;" onclick="tlPartnerRemove(\'' + p.id + '\')">Удалить</button>' +
+              '</td>' +
+            '</tr>';
+          }).join('');
+        }
+        var st = document.getElementById('tlPartStats');
+        if (st) {
+          var counts = {};
+          list.forEach(function (p) { counts[p.stage] = (counts[p.stage] || 0) + 1; });
+          var solid = (counts['Задача'] || 0) + (counts['Соглашение'] || 0) + (counts['Софинансирование'] || 0);
+          var html = '<span class="pill acc">партнёров: ' + list.length + '</span>';
+          ORDER.forEach(function (s) { if (counts[s]) html += '<span class="pill">' + s + ': ' + counts[s] + '</span>'; });
+          html += '<span class="pill">с задачей и дальше: ' + solid + '</span>';
+          st.innerHTML = html;
+        }
+      }
+
+      window.tlPartnersBoard = { render: render, list: readList };
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', render); } else { render(); }
+    })();
+    </script>
+  </section>
+
   <section id="traektoriya-spo">
     <div class="sec-head"><span class="k">СПО-трек</span><h2>Школа, СПО и вуз — один маршрут</h2><p class="sec-sub">57% девятиклассников уходят в колледжи. Без СПО-трека это выпадение из контура, а не альтернатива.</p></div>
     <div class="labs-grid">
